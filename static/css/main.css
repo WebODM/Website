@@ -217,6 +217,15 @@ body {
     line-height: 1.2;
 }
 
+.hero-section h1 span {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 400;
+    color: #cccccc;
+    margin-top: 1.5rem;
+    margin-bottom: -0.5rem;
+}
+
 .hero-section h2 {
     font-size: 1.75rem;
     color: #4a4a4a;
@@ -256,7 +265,7 @@ body {
 }
 
 .software-screenshot{
-    width: 100%; border-radius: 5px; box-shadow: 6px 6px 24px rgba(0,0,0,0.12);
+    width: 100%; height: auto; border-radius: 5px; box-shadow: 6px 6px 24px rgba(0,0,0,0.12);
 }
 
 /* Alternating feature rows: copy in one column, screenshot in the other,
