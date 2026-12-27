@@ -1,9 +1,24 @@
 {% extends "base.html" %}
 
-{% block title %}WebODM - Drone Mapping Software{% endblock title %}
+{% block title %}{{ config.title }}{% endblock title %}
 
-{% block extra_css %}
-{% endblock extra_css %}
+{% block structured_data %}
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "WebODM",
+  "description": "{{ config.description }}",
+  "url": "{{ config.base_url }}/",
+  "downloadUrl": "{{ config.base_url }}/download/",
+  "image": "{{ get_url(path="images/social.webp") }}",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Drone Mapping Software",
+  "operatingSystem": "Windows, macOS, Linux",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "sameAs": ["https://github.com/WebODM/WebODM"]
+}</script>
+{% endblock structured_data %}
 
 {% block content %}
     <!-- Hero Section with Video - Dark Theme -->
@@ -11,8 +26,7 @@
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-6 mb-4 mb-lg-0">
-            <h1>WebODM</h1>
-            <h2>Your free and open source drone mapping software.</h2>
+            <h1>WebODM <span>Your free and open source drone mapping software.</span></h1>
             <p class="lead mb-4">Generate maps, point clouds, DEMs, 3D models and gaussian splats from aerial images. Runs on your computer, even offline.</p>
             <div class="d-flex flex-wrap gap-3">
               <a href="/download" class="btn btn-primary btn-lg">
@@ -50,7 +64,7 @@
             </p>
           </div>
           <div class="feature-split-media">
-            <img src="/images/map.jpg" class="software-screenshot" alt="WebODM Map View">
+            <img src="/images/map.jpg" class="software-screenshot" alt="Drone map with orthophoto and measurements in WebODM" width="1201" height="767">
           </div>
         </div>
 
@@ -63,7 +77,7 @@
             </p>
           </div>
           <div class="feature-split-media">
-            <img src="/images/3d.jpg" class="software-screenshot" alt="WebODM 3D View">
+            <img src="/images/3d.jpg" class="software-screenshot" alt="3D model made from drone images in WebODM" width="1201" height="750" loading="lazy">
           </div>
         </div>
       </div>
@@ -78,7 +92,7 @@
         <div class="row g-4">
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/orthomosaics-130x130.png" alt="Orthomosaics" class="feature-img">
+              <img src="/images/features/orthomosaics-130x130.png" alt="Orthomosaics" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Orthomosaics</h5>
               <p>Georeferenced, orthorectified maps.</p>
             </div>
@@ -86,7 +100,7 @@
           
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/pointcloud.jpg" alt="Point Clouds" class="feature-img">
+              <img src="/images/features/pointcloud.jpg" alt="Point Clouds" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Point Clouds</h5>
               <p>Georeferenced, filtered and classified dense point clouds.</p>
             </div>
@@ -94,7 +108,7 @@
           
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/dem-130x130.png" alt="Elevation Models" class="feature-img">
+              <img src="/images/features/dem-130x130.png" alt="Elevation Models" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Elevation Models</h5>
               <p>Georeferenced digital elevation models (DSMs and DTMs).</p>
             </div>
@@ -102,7 +116,7 @@
           
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/3dmodels-130x130.png" alt="3D Models" class="feature-img">
+              <img src="/images/features/3dmodels-130x130.png" alt="3D Models" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">3D Models</h5>
               <p>Textured 3D models in .OBJ and OGC 3D Tiles format.</p>
             </div>
@@ -110,7 +124,7 @@
 
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/gaussiansplats.jpg" alt="Gaussian Splats" class="feature-img">
+              <img src="/images/features/gaussiansplats.jpg" alt="Gaussian Splats" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Gaussian Splats</h5>
               <p>Generate and display splats for photorealistic renderings.</p>
             </div>
@@ -118,7 +132,7 @@
           
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/volume-130x130.png" alt="Measurements" class="feature-img">
+              <img src="/images/features/volume-130x130.png" alt="Measurements" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Measurements</h5>
               <p>Make volume and area measurements with ease, track stockpiles.</p>
             </div>
@@ -126,7 +140,7 @@
           
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/ndvi.jpg" alt="Plant Health" class="feature-img">
+              <img src="/images/features/ndvi.jpg" alt="Plant Health" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Plant Health</h5>
               <p>Easily compute NDVI, VARI, GNDVI and many other indexes.</p>
             </div>
@@ -134,7 +148,7 @@
           
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/gcp-130x130.png" alt="Ground Control Points" class="feature-img">
+              <img src="/images/features/gcp-130x130.png" alt="Ground Control Points" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Ground Control Points</h5>
               <p>Create and use GCPs for additional accuracy.</p>
             </div>
@@ -142,7 +156,7 @@
           
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/contours.png" alt="Contours" class="feature-img">
+              <img src="/images/features/contours.png" alt="Contours" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Contours</h5>
               <p>Preview and export elevation contours to AutoCAD, ShapeFile, GeoPackage.</p>
             </div>
@@ -150,7 +164,7 @@
 
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/slope.jpg" alt="Slope Maps" class="feature-img">
+              <img src="/images/features/slope.jpg" alt="Slope Maps" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Slope Maps</h5>
               <p>View and export slope maps with ease.</p>
             </div>
@@ -158,7 +172,7 @@
           
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/cameralens.jpg" alt="Any Camera" class="feature-img">
+              <img src="/images/features/cameralens.jpg" alt="Any Camera" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Any Camera</h5>
               <p>From consumer phones to professional cameras (standard, fisheye, 360°).</p>
             </div>
@@ -166,7 +180,7 @@
           
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/images.png" alt="Any Format" class="feature-img">
+              <img src="/images/features/images.png" alt="Any Format" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Any Format</h5>
               <p>JPGs and TIFFs (8bit and 16bit), with or without EXIFs, video files.</p>
             </div>
@@ -174,7 +188,7 @@
           
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/cameraori.jpg" alt="Any Orientation" class="feature-img">
+              <img src="/images/features/cameraori.jpg" alt="Any Orientation" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Any Orientation</h5>
               <p>Process aerial and ground images, captured nadir or oblique.</p>
             </div>
@@ -182,7 +196,7 @@
           
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/multispec.jpg" alt="Multispectral" class="feature-img">
+              <img src="/images/features/multispec.jpg" alt="Multispectral" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Multispectral</h5>
               <p>Process multispectral images.</p>
             </div>
@@ -190,7 +204,7 @@
 
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/rollingshutter.jpg" alt="Rolling Shutter" class="feature-img">
+              <img src="/images/features/rollingshutter.jpg" alt="Rolling Shutter" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Rolling Shutter</h5>
               <p>Correction support.</p>
             </div>
@@ -198,7 +212,7 @@
           
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/share-130x130.png" alt="Share" class="feature-img">
+              <img src="/images/features/share-130x130.png" alt="Share" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Share</h5>
               <p>Easily share your maps and 3D models.</p>
             </div>
@@ -206,7 +220,7 @@
           
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/rebrand-130x130.png" alt="Rebrand" class="feature-img">
+              <img src="/images/features/rebrand-130x130.png" alt="Rebrand" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Rebrand</h5>
               <p>Choose a logo and color scheme that matches your organization.</p>
             </div>
@@ -214,7 +228,7 @@
           
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/scale.png" alt="Scale" class="feature-img">
+              <img src="/images/features/scale.png" alt="Scale" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Scale</h5>
               <p>Run multiple jobs in parallel and single jobs distributed on multiple machines.</p>
             </div>
@@ -222,7 +236,7 @@
           
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/export-130x130.png" alt="Export" class="feature-img">
+              <img src="/images/features/export-130x130.png" alt="Export" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Export</h5>
               <p>High resolution GeoTIFF, PNG, LAS/LAZ, OBJ and OGC 3D Tiles formats.</p>
             </div>
@@ -230,7 +244,7 @@
           
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/flags.jpg" alt="Multi Language" class="feature-img">
+              <img src="/images/features/flags.jpg" alt="Multi Language" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Multi Language</h5>
               <p>Available in 16+ languages.</p>
             </div>
@@ -238,7 +252,7 @@
           
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/speed.jpg" alt="GPU Acceleration" class="feature-img">
+              <img src="/images/features/speed.jpg" alt="GPU Acceleration" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">GPU Acceleration</h5>
               <p>Process datasets faster with CUDA.</p>
             </div>
@@ -246,7 +260,7 @@
 
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/vr.png" alt="VR" class="feature-img">
+              <img src="/images/features/vr.png" alt="VR" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">VR</h5>
               <p>Explore and walk through your models in <a href="https://docs.webodm.org/vr-support/">VR</a>.</p>
             </div>
@@ -254,7 +268,7 @@
 
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/overlays.png" alt="Overlays" class="feature-img">
+              <img src="/images/features/overlays.png" alt="Overlays" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Overlays</h5>
               <p>Add DXF, Shapefile and GeoJSON overlays on top of your maps.</p>
             </div>
@@ -262,7 +276,7 @@
 
           <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/plugins.png" alt="Plugins" class="feature-img">
+              <img src="/images/features/plugins.png" alt="Plugins" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Extensible</h5>
               <p><a href="https://plugins.webodm.org">Browse</a> and install plugins for additional functionalities.</p>
             </div>
@@ -270,7 +284,7 @@
           
           <!-- <div class="col-md-6 col-lg-3">
             <div class="glass-card h-100 text-center">
-              <img src="/images/features/affordable.png" alt="Free" class="feature-img">
+              <img src="/images/features/affordable.png" alt="Free" class="feature-img" width="120" height="120" loading="lazy">
               <h5 class="fw-bold">Free</h5>
               <p>You just can't beat the price.</p>
             </div>
@@ -316,7 +330,7 @@
       <div class="container text-center" style="max-width: 640px;">
         <h2 class="fw-bold mt-3 mb-3">Powered by ODX</h2>
         <i class="bi bi-terminal" style="font-size: 2.5rem; color: var(--primary-color);"></i>
-        <p style="color: #475569; line-height: 1.8;">WebODM rus with ODX, your free and open source photogrammetry engine. Power users and developers can run it directly from the command line or integrate it into their own scripts and software.</p>
+        <p style="color: #475569; line-height: 1.8;">WebODM runs with ODX, your free and open source photogrammetry engine. Power users and developers can run it directly from the command line or integrate it into their own scripts and software.</p>
         <a href="/odx" class="btn btn-primary mt-2">About ODX</a>
       </div>
     </section>

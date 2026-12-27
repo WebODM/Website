@@ -1,5 +1,5 @@
 +++
-title = "OpenDroneMap - WebODM"
+title = "OpenDroneMap and WebODM - Free Drone Mapping Software"
 description = "OpenDroneMap and WebODM have split. Where to find the latest WebODM software installers, latest docs and news about OpenDroneMap - WebODM relationship."
 +++
 

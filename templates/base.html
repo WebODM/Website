@@ -9,7 +9,8 @@
 
     <!-- Open Graph Tags -->
     <meta property="og:title" content="{% if page is defined and page.title %}{{ page.title }}{% elif section is defined and section.title %}{{ section.title }}{% else %}{{ config.title }}{% endif %}">
-    <meta property="og:description" content="{% if page is defined and page.description %}{{ page.description }}{% elif section is defined and section.description %}{{ section.description }}{% else %}WebODM - Your free and open source drone mapping software. Generate maps, point clouds, DEMs, 3D models and gaussian splats from aerial images.{% endif %}">
+    <meta property="og:description" content="{% if page is defined and page.description %}{{ page.description }}{% elif section is defined and section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
+    <meta property="og:site_name" content="WebODM">
     <meta property="og:image" content="{{ get_url(path="images/social.webp") }}">
     {% if current_url %}
     <meta property="og:url" content="{{ current_url | safe }}">
@@ -19,6 +20,13 @@
     {% block canonical %}{% if current_url %}
     <link rel="canonical" href="{{ current_url | safe }}">
     {% endif %}{% endblock canonical %}
+    {% if page is defined and "/opendronemap/" in page.path %}
+    <link rel="alternate" hreflang="en" href="{{ config.base_url }}/opendronemap/">
+    <link rel="alternate" hreflang="x-default" href="{{ config.base_url }}/opendronemap/">
+    {% for l in ["zh", "es", "ar", "fr", "pt", "ru", "id", "de", "ja", "it"] %}
+    <link rel="alternate" hreflang="{{ l }}" href="{{ config.base_url }}/opendronemap/{{ l }}/">
+    {% endfor %}
+    {% endif %}
     <meta name="robots" content="max-image-preview:large">
     
 
@@ -41,7 +49,7 @@
     <nav class="navbar navbar-expand-lg navbar-light fixed-top">
         <div class="container">
             <a class="navbar-brand" href="/">
-                <img src="https://user-images.githubusercontent.com/1951843/34074943-8f057c3c-e287-11e7-924d-3ccafa60c43a.png" alt="WebODM Logo">
+                <img src="https://user-images.githubusercontent.com/1951843/34074943-8f057c3c-e287-11e7-924d-3ccafa60c43a.png" alt="WebODM - Free Drone Mapping Software">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
