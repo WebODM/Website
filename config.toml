@@ -2,7 +2,7 @@
 base_url = "https://webodm.org"
 
 # Used as the last-resort <title> and meta description fallback in base.html
-title = "WebODM - Free Open Source Drone Mapping Software"
+title = "WebODM - Free and Open Source Drone Mapping Software"
 description = "WebODM is your free and open source drone mapping software. Turn aerial images into maps, point clouds, elevation models, 3D models and gaussian splats. Runs offline."
 
 # Whether to automatically compile all Sass files in the sass directory
@@ -17,7 +17,7 @@ build_search_index = false
 
 [extra]
 # Put all your custom variables here
-site_title = "WebODM - Free Open Source Drone Mapping Software"
+site_title = "WebODM - Free and Open Source Drone Mapping Software"
 site_description = "WebODM is your free and open source drone mapping software. Turn aerial images into maps, point clouds, elevation models, 3D models and gaussian splats. Runs offline."
 primary_color = "#6893d8"
 
