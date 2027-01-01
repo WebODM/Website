@@ -1,5 +1,5 @@
 +++
-title = "Open Drone Map: ODM and WebODM"
+title = "Open Drone Map"
 description = "What is Open Drone Map? Details, costs, how it relates to WebODM, the April 2026 split and where to download WebODM for free."
 path = "open-drone-map"
 +++
